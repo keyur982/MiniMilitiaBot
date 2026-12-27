@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v6
 
       - name: Extract source code
-        run: unzip LAN-Bot-Lab-Android-source-v0.1.zip
+        run: unzip -o LAN-Bot-Lab-Android-source-v0.2.zip
 
       - uses: actions/setup-java@v5
         with:
