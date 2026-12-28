@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">LAN Bot Lab</string>
+    <string name="touch_label">LAN Bot Lab touch diagnostics</string>
+    <string name="touch_description">Only performs finite touch tests you request in the selected classic LAN game. Optional local screen analysis highlights candidate player markers. No window-content access, data transfer or automatic gameplay. Disable any time.</string>
+    <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#62D9B4</item>
+        <item name="android:windowBackground">#111A20</item>
+        <item name="android:statusBarColor">#111A20</item>
+        <item name="android:navigationBarColor">#111A20</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

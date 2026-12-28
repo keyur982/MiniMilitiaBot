@@ -2,6 +2,11 @@ name: Build Android APK
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'LAN-Bot-Lab/**'
+      - '.github/workflows/build-apk.yml'
 
 permissions:
   contents: read
@@ -10,17 +15,19 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-
     steps:
       - uses: actions/checkout@v6
-
-      - name: Extract source code
-        run: unzip -o LAN-Bot-Lab-Android-source-v0.2.zip
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
+
+      - name: Test vision algorithm
+        working-directory: LAN-Bot-Lab
+        run: bash tools/vision-smoke.sh
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
@@ -34,6 +41,12 @@ jobs:
       - name: Build APK
         working-directory: LAN-Bot-Lab
         run: gradle :app:assembleDebug --no-daemon
+
+      - name: Verify APK signature
+        working-directory: LAN-Bot-Lab
+        run: |
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify app/build/outputs/apk/debug/app-debug.apk
+          sha256sum app/build/outputs/apk/debug/app-debug.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v7
